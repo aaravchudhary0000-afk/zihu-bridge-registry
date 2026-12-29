@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: zihu-bridge-registry
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: REGISTER_SECRET
+        sync: false
